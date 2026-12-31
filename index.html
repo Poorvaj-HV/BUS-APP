@@ -3025,7 +3025,7 @@
                     <span class="mini-badge">Vajra Gold Monthly Pass</span>
                     <span class="mini-badge">Monthly</span>
                   </div>
-                  <div class="pass-card-fare">₹ 2500.0</div>
+                  <div class="pass-card-fare">₹ 2000.0</div>
                 </div>
 
                 <div class="pass-card-title">Vajra Gold Monthly Pass</div>
@@ -4040,7 +4040,7 @@
             validTillRow?.querySelector("span:last-child")?.textContent.trim() || "30 Sep 2026, 11:59 PM";
 
           document.getElementById("validationPassFare").textContent =
-            passText("#screen-passdetail .fare-row span:last-child", "₹ 2500.0");
+            passText("#screen-passdetail .fare-row span:last-child", "₹ 2000.0");
 
           const activeBadge = document.querySelector("#screen-passdetail .detail-badge.active");
           document.getElementById("validationPassType").textContent =
@@ -4093,6 +4093,7 @@
           const prefix = document.getElementById("validateBusPrefix").value;
           const digits = document.querySelectorAll("#validateNumberGrid .validate-number-input");
           let busNumber = "";
+
           digits.forEach(input => {
             busNumber += input.value;
           });
@@ -4136,7 +4137,7 @@
       })();
 
       document.getElementById("mailBtn")?.addEventListener("click", () => {
-        window.alert("mail sent successfully");
+        window.alert("Receipt generation requested.");
       });
     </script>
   </body>
