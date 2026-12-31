@@ -3386,6 +3386,10 @@
             <span id="validationPassType">monthly</span>
           </div>
           <div class="validation-success-row">
+            <span>Bus number</span>
+            <span id="validationBusNumber"></span>
+          </div>
+          <div class="validation-success-row">
             <span>Pass valid till</span>
             <span id="validationPassValidTill">28 Jan 2027, 11:59 PM</span>
           </div>
@@ -4080,6 +4084,22 @@
             else digitInputs[text.length]?.focus();
           });
         });
+
+        const busNumber = getSelectedBusNumber();
+        document.getElementById("validationBusNumber").textContent = busNumber;
+        document.getElementById("validationSuccess").setAttribute("aria-hidden", "false");
+
+        function getSelectedBusNumber() {
+          const prefix = document.getElementById("validateBusPrefix").value;
+          const digits = document.querySelectorAll("#validateNumberGrid .validate-number-input");
+          let busNumber = "";
+
+          digits.forEach(input => {
+            busNumber += input.value;
+          });
+
+          return prefix + busNumber;
+        }
 
         async function startQrScanning() {
           if (!("BarcodeDetector" in window) || !cameraVideo) return;
